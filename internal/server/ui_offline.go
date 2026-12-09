@@ -47,7 +47,8 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -217,7 +218,7 @@ func fetchUIManifest(ctx context.Context, client *http.Client, url string) (*uiM
 		return nil, err
 	}
 	var m uiManifest
-	if err := json.Unmarshal(body, &m); err != nil {
+	if err := jsonv2.Unmarshal(body, &m, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, fmt.Errorf("parsing manifest JSON: %w", err)
 	}
 	return &m, nil

@@ -8,7 +8,9 @@
 package main
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"strings"
@@ -298,9 +300,9 @@ func buildRunJSONResult(outcome runOutcome, interrupted bool, duration time.Dura
 // runRun, which suppresses the human summary entirely under --json) it
 // costs nothing to also be readable directly in a terminal.
 func writeRunJSONResult(out io.Writer, res runJSONResult) error {
-	enc := json.NewEncoder(out)
-	enc.SetIndent("", "  ")
-	return enc.Encode(res)
+	data, _ := jsonv2.Marshal(res, jsonv1.DefaultOptionsV1(), jsontext.WithIndent("  "))
+	_, err := out.Write(append(data, '\n'))
+	return err
 }
 
 // formatRejectionError renders a *scenario.RejectionError as a readable,
