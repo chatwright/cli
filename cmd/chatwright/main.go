@@ -6,7 +6,9 @@
 package main
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"os"
@@ -195,7 +197,7 @@ func writeVersionJSON(w io.Writer) error {
 	if v := depVersion(sdkModulePath); v != "" {
 		vj.SDK = v
 	}
-	enc := json.NewEncoder(w)
-	enc.SetEscapeHTML(false)
-	return enc.Encode(vj)
+	data, _ := jsonv2.Marshal(vj, jsonv1.DefaultOptionsV1(), jsontext.EscapeForHTML(false))
+	_, err := w.Write(append(data, '\n'))
+	return err
 }

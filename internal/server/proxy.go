@@ -19,7 +19,8 @@ package server
 
 import (
 	"bytes"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"net/http"
 	"strings"
@@ -91,7 +92,7 @@ func (s *Server) handleChatCompletions(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var parsed chatCompletionRequest
-	_ = json.Unmarshal(body, &parsed) // best-effort: an unparseable body is still forwarded verbatim
+	_ = jsonv2.Unmarshal(body, &parsed, jsonv1.DefaultOptionsV1()) // best-effort: an unparseable body is still forwarded verbatim
 
 	upstreamURL := s.upstreamBaseURL + "/chat/completions"
 	outReq, err := http.NewRequestWithContext(r.Context(), http.MethodPost, upstreamURL, bytes.NewReader(body))
@@ -149,7 +150,7 @@ func (s *Server) relayBuffered(w http.ResponseWriter, resp *http.Response, start
 	}
 
 	var parsedResp chatCompletionResponse
-	_ = json.Unmarshal(respBody, &parsedResp) // best-effort, mirrors the request-side parse
+	_ = jsonv2.Unmarshal(respBody, &parsedResp, jsonv1.DefaultOptionsV1()) // best-effort, mirrors the request-side parse
 
 	model := parsedResp.Model
 	if model == "" {

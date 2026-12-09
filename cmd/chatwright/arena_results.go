@@ -1,7 +1,9 @@
 package main
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -13,7 +15,9 @@ import (
 
 var (
 	sdkWriteBundle    = sdk.Write
-	jsonMarshalIndent = json.MarshalIndent
+	jsonMarshalIndent = func(v any, prefix, indent string) ([]byte, error) {
+		return jsonv2.Marshal(v, jsonv1.DefaultOptionsV1(), jsontext.WithIndentPrefix(prefix), jsontext.WithIndent(indent))
+	}
 )
 
 // writeArenaOutputs persists everything `arena run` produced but
@@ -84,7 +88,7 @@ func readArenaResults(dir string) (arena.Results, []string, error) {
 		return arena.Results{}, nil, fmt.Errorf("read %s: %w", resultsPath, err)
 	}
 	var doc resultsDoc
-	if err := json.Unmarshal(data, &doc); err != nil {
+	if err := jsonv2.Unmarshal(data, &doc, jsonv1.DefaultOptionsV1()); err != nil {
 		return arena.Results{}, nil, fmt.Errorf("parse %s: %w", resultsPath, err)
 	}
 

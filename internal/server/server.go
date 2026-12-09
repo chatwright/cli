@@ -15,7 +15,8 @@ package server
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"log"
 	"net"
@@ -243,7 +244,8 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 func writeJSON(w http.ResponseWriter, status int, body any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(body)
+	data, _ := jsonv2.Marshal(body, jsonv1.DefaultOptionsV1())
+	_, _ = w.Write(append(data, '\n'))
 }
 
 func writeJSONError(w http.ResponseWriter, status int, message string) {

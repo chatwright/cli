@@ -26,7 +26,9 @@ package server
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"net/http"
 	"os"
@@ -90,7 +92,7 @@ func (s *Server) handleDatastateQuery(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req datastateQueryRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	if err := jsonv2.UnmarshalDecode(jsontext.NewDecoder(r.Body, jsonv1.DefaultOptionsV1()), &req, jsonv1.DefaultOptionsV1()); err != nil {
 		writeJSONError(w, http.StatusBadRequest, "decoding request body: "+err.Error())
 		return
 	}
@@ -201,7 +203,7 @@ func LoadFixturesFile(path string) (*FixtureStore, error) {
 		return nil, fmt.Errorf("datastate fixtures: reading %s: %w", path, err)
 	}
 	var decoded map[string]map[string][]map[string]any
-	if err := json.Unmarshal(raw, &decoded); err != nil {
+	if err := jsonv2.Unmarshal(raw, &decoded, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, fmt.Errorf("datastate fixtures: parsing %s: %w", path, err)
 	}
 	data := make(map[string]map[string][]datastate.Row, len(decoded))
