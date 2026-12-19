@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
 # Feature: Self-Update
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=explore) | [Edit](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=edit) | [Ask question](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=ask) | [Request change](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=explore) | [Edit](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=edit) | [Ask question](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=ask) | [Request change](https://specscore.studio/app/github.com/chatwright/cli/spec/features/self-update?op=request-change) |
 **Status:** Implementing
 **Source Ideas:** —
 
@@ -220,4 +220,4 @@ either without conflict.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

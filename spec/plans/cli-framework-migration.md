@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 # Plan: Migrate Chatwright CLI to Cobra
@@ -75,4 +75,7 @@ None at this time.
 Implemented the complete Cobra cutover with the published cli-helpers provider; final race, vet, and compatibility checks passed before the consumer PR.
 
 Evidence: cmd/chatwright/cobra.go, cmd/chatwright/selfupdate.go, cmd/chatwright/selfupdate_test.go
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*
+
+---
+*This document follows the https://specscore.org/plan-specification*

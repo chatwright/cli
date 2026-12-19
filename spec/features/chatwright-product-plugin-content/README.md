@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
 # Feature: Chatwright product plugin content
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=explore) | [Edit](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=edit) | [Ask question](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=ask) | [Request change](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=explore) | [Edit](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=edit) | [Ask question](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=ask) | [Request change](https://specscore.studio/app/github.com/chatwright/cli/spec/features/chatwright-product-plugin-content?op=request-change) |
 **Status:** Implementing
 **Source Ideas:** —
 
@@ -84,4 +84,4 @@ considered only when `--newer-compatible` is explicitly supplied.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
