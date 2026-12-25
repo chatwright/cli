@@ -32,7 +32,7 @@ func TestNewSkillsSyncConfigBindsEmbeddedChatwrightPlugin(t *testing.T) {
 }
 
 func TestSkillsSyncUsesJSONShortcutAndIsIdempotent(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "skills")
+	dir := filepath.Join(physicalTempDir(t), "skills")
 	first := newSkillsCommand()
 	first.SetArgs([]string{"sync", "--dir", dir, "--json"})
 	var output bytes.Buffer
@@ -81,4 +81,15 @@ func TestSkillsSyncExposesExplicitNewerCompatibleMode(t *testing.T) {
 			t.Errorf("sync flag --%s is missing", name)
 		}
 	}
+}
+
+// physicalTempDir is a temporary directory without symlinks in its path: the
+// skills sync refuses a target below one.
+func physicalTempDir(t *testing.T) string {
+	t.Helper()
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return dir
 }
